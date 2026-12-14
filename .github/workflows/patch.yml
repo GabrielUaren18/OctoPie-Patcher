@@ -1,0 +1,45 @@
+name: Patch OctoPie
+
+on:
+  workflow_dispatch:
+    inputs:
+      xapk_url:
+        description: "URL direta do .xapk (opcional se o xapk estiver no repo)"
+        required: false
+        type: string
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Baixar o .xapk (se veio por URL)
+        if: inputs.xapk_url != ''
+        run: curl -L -o original.xapk "${{ inputs.xapk_url }}"
+
+      - name: Localizar o .xapk
+        id: find
+        run: |
+          f=$(ls *.xapk 2>/dev/null | head -n1)
+          if [ -z "$f" ]; then echo "Nenhum .xapk encontrado - mande a URL ou coloque o arquivo no repo"; exit 1; fi
+          echo "xapk=$f" >> "$GITHUB_OUTPUT"
+
+      - name: Rodar o patcher
+        working-directory: tools
+        run: python patch_octopie.py --xapk "../${{ steps.find.outputs.xapk }}" --output ../OctoPie-Modern-FINAL.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OctoPie-Modern-FINAL
+          path: OctoPie-Modern-FINAL.apk
+          retention-days: 14

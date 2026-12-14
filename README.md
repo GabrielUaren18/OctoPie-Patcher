@@ -61,6 +61,8 @@ Cada etapa existe por um motivo descoberto na prática:
 
 ## Como usar
 
+### No PC (local)
+
 ```bash
 git clone <este repo>
 cd OctoPie-Patcher/tools
@@ -69,6 +71,18 @@ python patch_octopie.py --xapk "caminho/para/OctoPie+-+a+GAME+SHAKERS+App_2.0.0_
 ```
 
 O script baixa sozinho o `apktool`, o `uber-apk-signer`, o `r8` e o `android-stub.jar` na pasta `tools/`, e no final gera `OctoPie-Modern-FINAL.apk` (~215 MB).
+
+### No celular (sem instalar nada)
+
+Nada precisa rodar no celular - o GitHub Actions faz o trabalho pesado:
+
+1. Faça um fork deste repositório (ou use o seu)
+2. Coloque o `.xapk` em algum link acessível (Drive, Dropbox...) - ou suba o arquivo no fork
+3. Vá em **Actions** -> **Patch OctoPie** -> **Run workflow**
+4. Se usar link, cole a URL no campo `xapk_url`
+5. Aguarde ~10 minutos e baixe o APK pronto em **Artifacts** (funciona no navegador do celular)
+
+Quem tem Termux pode rodar localmente (`pkg install python openjdk-17`), mas não é recomendado - precisa de RAM e espaço que o Actions resolve de graça.
 
 ### Instalar no celular
 
