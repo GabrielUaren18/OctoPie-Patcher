@@ -1,0 +1,9 @@
+# ferramentas baixadas automaticamente pelo script
+tools/*.jar
+!tools/stubs/**
+# saida do script
+work/
+*.apk
+*.xapk
+*.obb
+__pycache__/
